@@ -1,12 +1,10 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-format = """
-$directory\
-$character
-"""
+add_newline = true
+command_timeout = 500
+format = "[$directory$git_branch]($style)$character"
 
 right_format = """
-$git_branch\
 $git_status\
 $python\
 $all\
@@ -15,20 +13,45 @@ $cmd_duration\
 $line_break\
 """
 
-add_newline = true
-
 [fill]
 symbol = ' '
-
-# [shell]
-# disabled=false
-# bash_indicator = "🐚"
-# zsh_indicator = "⚡"
 
 [character]
 success_symbol = '[❯](bold green)'
 error_symbol = '[](bold red) '
-# success_symbol = '[~>](bold purple)'
+
+[directory]
+read_only = " 󰌾"
+truncation_length = 2
+truncation_symbol = "…/"
+repo_root_style = "bold cyan"
+repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+
+
+[git_branch]
+format = "[$branch]($style) "
+style = "italic cyan"
+
+[git_status]
+format     = '[\[$all_status\]]($style) '
+ahead      = "⇡${count}"
+diverged   = "⇕⇡${ahead_count}⇣${behind_count}"
+behind     = "⇣${count}"
+conflicted = ""
+up_to_date = ""
+untracked  = "?"
+modified   = ""
+stashed    = ""
+staged     = ""
+renamed    = ""
+deleted    = ""
+
+# [git_branch]
+# symbol = " "
+# format = '[$symbol$branch]($style) '
+
+# [git_commit]
+# tag_symbol = '  '
 
 [python]
 symbol = " "
@@ -78,13 +101,9 @@ symbol = " "
 [deno]
 symbol = " "
 
-[directory]
-read_only = " 󰌾"
-
 [docker_context]
 symbol = " "
 format = '\[[$symbol$context]($style)\]'
-
 
 [elixir]
 symbol = " "
@@ -104,14 +123,6 @@ symbol = " "
 [gcloud]
 symbol = " "
 format = '[$symbol$account(@$domain)(\($region\))]($style)'
-
-
-[git_branch]
-symbol = " "
-format = '[$symbol$branch]($style) '
-
-[git_commit]
-tag_symbol = '  '
 
 [golang]
 symbol = " "
@@ -229,8 +240,6 @@ symbol = " "
 
 [pixi]
 symbol = "󰏗 "
-
-
 
 [rlang]
 symbol = "󰟔 "
