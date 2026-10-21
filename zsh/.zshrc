@@ -1,3 +1,6 @@
+# ALIASES
+alias fastfetch="fastfetch --percent-type 3"
+alias ls="eza --icons"
 
 # ==========================================
 # 1. Environment Variables & Paths
@@ -22,7 +25,14 @@ fi
 # ==========================================
 HISTFILE="$HOME/.histfile"
 HISTSIZE=10000
-SAVEHIST=1000
+SAVEHIST=10000
+
+setopt append_history
+setopt share_history
+setopt hist_ignore_dups
+setopt hist_expire_dups_first
+setopt hist_find_no_dups
+setopt hist_reduce_blanks
 
 # ==========================================
 # 3. Zsh Completions
@@ -100,6 +110,7 @@ bindkey "^[[3;5~" kill-word
 # if command -v fastfetch &> /dev/null; then
 #     fastfetch --percent-type 3
 # fi
-alias fastfetch="fastfetch --percent-type 3"
 export PATH=/usr/local/cuda-13.3/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda-13.3/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export HF_HOME="/run/media/suyashk13/New Volume/hf_models"
+eval "$(uv generate-shell-completion zsh)"

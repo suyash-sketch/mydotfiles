@@ -16,7 +16,7 @@ if [ -f /etc/os-release ]; then
     if [ "$ID" = "fedora" ]; then
         echo "Detected Fedora. Installing tools via dnf..."
         # Removed tmux here
-        sudo dnf install -y zsh neovim fastfetch helix curl zsh-autosuggestions zsh-syntax-highlighting unzip fontconfig clang clang-tools-extra cmake ninja-build lldb clang-format
+        sudo dnf install -y zsh neovim fastfetch helix curl eza zsh-autosuggestions zsh-syntax-highlighting unzip fontconfig clang clang-tools-extra cmake ninja-build lldb clang-format
 
     elif [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ]; then
         echo "Detected ubuntu/debian. Installing tools via apt..."
