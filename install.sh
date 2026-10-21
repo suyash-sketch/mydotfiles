@@ -113,26 +113,44 @@ else
     echo "uv is not installed. Skipping Python LSP."
 fi
 
-# 3. create the target directories if they don't exist
-echo "Creating necessary directories..."
-mkdir -p ~/.config
+# Link a config while preserving any existing real file or directory.
+link_config() {
+    source_path="$1"
+    target_path="$2"
 
-# 4. Symlink standard home directory files 
-echo "linking home directory files..."
-ln -sfn "$DOTFILES_DIR/zsh/.zshrc" ~/.zshrc
+    if [ ! -e "$source_path" ]; then
+        echo "Skipping missing config: $source_path"
+        return
+    fi
 
-# 5. symlink ~/.config directories
-ln -sfn "$DOTFILES_DIR/fastfetch" ~/.config/fastfetch
-ln -sfn "$DOTFILES_DIR/nvim" ~/.config/nvim
-ln -sfn "$DOTFILES_DIR/starship" ~/.config/starship
-ln -sfn "$DOTFILES_DIR/tmux" ~/.config/tmux
-ln -sfn "$DOTFILES_DIR/herdr" ~/.config/herdr
-ln -sfn "$DOTFILES_DIR/helix" ~/.config/helix
+    mkdir -p "$(dirname "$target_path")"
+    if [ -L "$target_path" ] && [ "$(readlink "$target_path")" = "$source_path" ]; then
+        echo "Already linked: $target_path"
+        return
+    fi
 
-# 5b. Symlink GUI tools ONLY if a display is detected (Skips on EC2)
+    if [ -e "$target_path" ] || [ -L "$target_path" ]; then
+        backup_path="${target_path}.backup.$(date +%Y%m%d%H%M%S)"
+        echo "Backing up existing $target_path to $backup_path"
+        mv "$target_path" "$backup_path"
+    fi
+
+    ln -s "$source_path" "$target_path"
+    echo "Linked $target_path"
+}
+
+# Link shell and CLI tool configuration directories.
+echo "Linking home and CLI configuration files..."
+link_config "$DOTFILES_DIR/zsh/.zshrc" "$HOME/.zshrc"
+
+for config in fastfetch nvim starship tmux herdr helix; do
+    link_config "$DOTFILES_DIR/$config" "$HOME/.config/$config"
+done
+
+# Ghostty requires a graphical session. Headless machines skip it.
 if [ -n "$WAYLAND_DISPLAY" ] || [ -n "$DISPLAY" ]; then
     echo "Graphical environment detected. Linking Ghostty..."
-    ln -sfn "$DOTFILES_DIR/ghostty" ~/.config/ghostty 
+    link_config "$DOTFILES_DIR/ghostty" "$HOME/.config/ghostty"
 else
     echo "Headless environment detected. Skipping Ghostty."
 fi
