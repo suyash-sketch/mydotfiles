@@ -4,12 +4,16 @@
 
 
 ## 🚀 Installation
-### Pre-requisite:
-#### javascript runtime environment - nodeJs (latest LTS preferred)
-* follow steps from official documentation of nodejs here:  
-[nodeJs Official Docs](https://nodejs.org/en/download)   
+### Prerequisites
 
-Run the following commands to clone and install the dotfiles:
+Install Git and Node.js (latest LTS recommended). without `npm`, the installer skips the Node-based language servers.
+
+#### javascript runtime environment - nodeJs (latest LTS preferred)
+
+* follow steps from official documentation of nodejs here:  
+[nodeJs Official Docs](https://nodejs.org/en/download)  
+
+Clone the repository and run the installer:
 
 *On fedora:*
 ```
@@ -36,19 +40,20 @@ chmod +x install.sh
 ./install.sh  
 ```
 
-### To install tmux plugins manager
+The installer installs system packages and tools, then links the Zsh, Fastfetch, Neovim, Starship, tmux, herdr, and Helix configs from this repository. Ghostty is linked when a graphical session is detected. Existing config files and directories at the destination are moved to timestamped `.backup.*` paths before linking. The `hypr`, `noctalia`, `omakase`, and `zed` directories are not installed by this script.
 
-```
-git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
-```
-Reload your tmux config
+### Install tmux plugins
+
+TPM (the tmux plugin manager) is included in this repository and is available through the tmux config link; you do not need to clone it separately. After installation, reload the tmux config:
+
 ```
 tmux source-file ~/.config/tmux/tmux.conf
 ```
 
-Install plugins inside tmux
+Then install the configured plugins from inside tmux by pressing the configured prefix (backtick, `` ` ``) followed by `Shift+i`:
+
 ```
- ` followed by shift + i or (ctrl +b) followed by shift + i
+`, then Shift+i
 ```
 
 ## 🪟 Windows & WSL Users: Setting Up Nerd Fonts
