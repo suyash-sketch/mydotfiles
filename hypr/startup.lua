@@ -1,5 +1,0 @@
-hl.on("hyprland.start", function()
-    hl.exec_cmd("noctalia")
-    hl.exec_cmd("hypridle")
-    hl.exec_cmd("hyprsunset")
-end)
