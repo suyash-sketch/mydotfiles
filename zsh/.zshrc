@@ -1,6 +1,7 @@
 # ALIASES
 alias fastfetch="fastfetch --percent-type 3"
 alias ls="eza --icons"
+alias nv="nvim"
 
 # ==========================================
 # 1. Environment Variables & Paths
@@ -77,15 +78,24 @@ if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
     source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 fi
 
+# # deja overides
+# export DEJA_ACCEPT_KEY='^L'
+# export DEJA_CYCLE_KEY=^N
+# # Initialize Deja only once per shell process
+# if (( ! ${+_DEJA_ZSH_LOADED} )); then
+#     typeset -g _DEJA_ZSH_LOADED=1
+
+#     if [[ -r "$HOME/.local/share/deja/init.zsh" ]]; then
+#       source "$HOME/.local/share/deja/init.zsh"
+#     else
+#       eval "$(deja init zsh)"
+#     fi
+# fi
+
 # Starship Prompt
 export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 if command -v starship &> /dev/null; then
     eval "$(starship init zsh)"
-fi
-
-# Load Zsh Syntax Highlighting (MUST BE LAST)
-if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-    source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
 
 # ==========================================
@@ -114,3 +124,8 @@ export PATH=/usr/local/cuda-13.3/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda-13.3/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 export HF_HOME="/run/media/suyashk13/New Volume/hf_models"
 eval "$(uv generate-shell-completion zsh)"
+
+# Load Zsh Syntax Highlighting (MUST BE LAST)
+if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+    source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
