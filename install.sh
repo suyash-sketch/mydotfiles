@@ -83,7 +83,7 @@ if { [ -n "$WAYLAND_DISPLAY" ] || [ -n "$DISPLAY" ]; } && ! grep -qi microsoft /
         
         # Download latest zip of the font from GitHub
         TEMP_ZIP="/tmp/${FONT_NAME}.zip"
-        URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${FONT_NAME}.zip"
+        URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/v3.5.1/${FONT_NAME}.zip"
         
         curl -sL "$URL" -o "$TEMP_ZIP"
         unzip -q "$TEMP_ZIP" -d "$FONT_DIR"
