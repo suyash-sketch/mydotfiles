@@ -1,5 +1,5 @@
 <p align="center" >
-    <img src="terminal.gif" width="80%">
+    <img src="kitty-herdr-terminal.gif" width="80%">
 </p>
 
 
